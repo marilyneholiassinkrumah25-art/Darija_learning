@@ -1,0 +1,1 @@
+Darija learning, est une application qui permet aux étudiants subsahariens d' apprendre facilement le darija et de pouvoir le parler couramment pour faciliter les échanges et la compréhension des cours.
