@@ -1,0 +1,7 @@
+# Fichiers sensibles
+.env
+config/.env
+
+# Fichiers temporaires
+*.log
+.DS_Store
