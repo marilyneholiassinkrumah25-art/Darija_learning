@@ -1,7 +1,9 @@
-# Fichiers sensibles
+# Dépendances / environnement
 .env
-config/.env
-
-# Fichiers temporaires
+uploads/avatars/*
+!uploads/avatars/.gitkeep
 *.log
+
+# Système
 .DS_Store
+Thumbs.db
