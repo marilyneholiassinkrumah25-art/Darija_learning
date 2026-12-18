@@ -2,22 +2,11 @@
 declare(strict_types=1);
 
 /**
- * Connexion à la base de données MySQL / MariaDB.
- * Configuration par défaut de XAMPP : utilisateur "root", sans mot de passe.
- *
- * ⚠️ Adaptez ces constantes si votre MySQL est protégé par un mot de passe
- * ou si vous avez choisi un autre nom de base.
+ * Connexion MySQL :
+ * - EthioDeploy : utilise DATABASE_URL
+ * - XAMPP : utilise les paramètres locaux
  */
 
-const DB_HOST = '127.0.0.1';
-const DB_PORT = '3306';
-const DB_NAME = 'darija_learning_simple';
-const DB_USER = 'root';
-const DB_PASS = '';
-
-/**
- * Retourne une connexion PDO unique (réutilisée pendant la requête).
- */
 function db(): PDO
 {
     static $pdo = null;
@@ -26,17 +15,47 @@ function db(): PDO
         return $pdo;
     }
 
+    $databaseUrl = getenv('DATABASE_URL');
+
+    if ($databaseUrl !== false && $databaseUrl !== '') {
+        $db = parse_url($databaseUrl);
+
+        if (
+            $db === false ||
+            empty($db['host']) ||
+            empty($db['user']) ||
+            !isset($db['path']) ||
+            $db['path'] === '/'
+        ) {
+            throw new RuntimeException('DATABASE_URL est invalide.');
+        }
+
+        $host = $db['host'];
+        $port = $db['port'] ?? 3306;
+        $name = rawurldecode(ltrim($db['path'], '/'));
+        $user = rawurldecode($db['user']);
+        $pass = rawurldecode($db['pass'] ?? '');
+
+    } else {
+        // Configuration locale XAMPP
+        $host = '127.0.0.1';
+        $port = '3306';
+        $name = 'darija_learning_simple';
+        $user = 'root';
+        $pass = '';
+    }
+
     $dsn = sprintf(
         'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
-        DB_HOST,
-        DB_PORT,
-        DB_NAME
+        $host,
+        $port,
+        $name
     );
 
-    $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    $pdo = new PDO($dsn, $user, $pass, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES   => false,
+        PDO::ATTR_EMULATE_PREPARES => false,
     ]);
 
     return $pdo;
