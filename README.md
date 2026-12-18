@@ -1,8 +1,15 @@
-Darija learning, est une application qui permet aux étudiants subsahariens d' apprendre facilement le darija et de pouvoir le parler couramment pour faciliter les échanges et la compréhension des cours.
 # Darija Learning 
 
-Application pédagogique pour apprendre le **darija marocain** (dialecte arabe du Maroc)
-destinée à un public francophone : alphabet, leçons, vocabulaire et quiz.
+Darija Learning est une application web pédagogique destinée principalement aux étudiants subsahariens francophones vivant au Maroc.
+
+Elle permet d'apprendre progressivement le darija marocain afin de faciliter les échanges quotidiens, la communication avec les habitants et l'intégration dans l'environnement universitaire et social.
+
+L'application propose plusieurs outils d'apprentissage : alphabet arabe, leçons thématiques, vocabulaire, quiz et suivi de progression.
+---
+## Application en ligne
+
+Accéder à Darija Learning :
+https://darija-learning.ethiodeploy.xyz/
 
 ---
 
@@ -15,7 +22,15 @@ destinée à un public francophone : alphabet, leçons, vocabulaire et quiz.
 - **Quiz** : 6 quiz de 5 questions, correction détaillée et historique des scores.
 - **Compte** : inscription, connexion, déconnexion, profil, changement de mot de passe.
 - **Tableau de bord** : progression, prochaine leçon, dernières activités.
+---
+## Déploiement
 
+L'application est hébergée sur EthioDeploy.
+
+- Hébergement : EthioDeploy
+- Langage : PHP
+- Base de données : MySQL
+- URL : https://darija-learning.ethiodeploy.xyz/
 ---
 
 ## 2. Prérequis
@@ -28,28 +43,16 @@ Extensions PHP nécessaires : `pdo_mysql`, `mbstring`.
 
 ---
 
-## 3. Installation (XAMPP)
+## 3.Créer et importer la base de données :
 
-1. Copier le dossier `darija-learning-simple` dans `C:\xampp\htdocs\`.
-2. Démarrer **Apache** et **MySQL** depuis le panneau XAMPP.
-3. Importer la base de données :
+ 
    - Ouvrir <http://localhost/phpmyadmin>
-   - Onglet **Importer** → choisir `database/darija_learning.sql` → **Exécuter**
-   - Le script crée la base `darija_learning_simple` et insère les données de démonstration.
-4. Vérifier la configuration dans `config/database.php` :
-
-   ```php
-   const DB_HOST = '127.0.0.1';
-   const DB_PORT = '3306';
-   const DB_NAME = 'darija_learning_simple';
-   const DB_USER = 'root';
-   const DB_PASS = '';
-   ```
-
-5. Ouvrir <http://localhost/darija-learning-simple/>.
-
-> Selon la configuration MySQL, adaptez `DB_USER` / `DB_PASS`
-> (par défaut sous XAMPP : `root` sans mot de passe).
+   - Cliquer sur **Nouvelle base de données**.
+   - Saisir `darija_learning_simple`.
+   - Choisir la collation `utf8mb4_unicode_ci`.
+   - Cliquer sur **Créer**.
+   - Sélectionner la base créée.
+   - Aller dans **Importer**, choisir `database/darija_learning.sql`, puis cliquer sur **Exécuter**.
 
 ---
 
@@ -154,5 +157,15 @@ sont donc perdues à chaque import).
   Le rendu dépend des voix arabes installées sur le système.
 - Le projet est volontairement simple : pas de routeur, pas de framework, pas de Composer.
 - Pensez à sauvegarder la base avant tout nouvel import du fichier SQL.
+---
+## Améliorations futures
+
+Plusieurs évolutions peuvent être envisagées pour enrichir l'application :
+
+- Ajouter de nouvelles leçons et expressions.
+- Enrichir le vocabulaire avec davantage de thèmes.
+- Améliorer le suivi des progrès des apprenants.
+- Ajouter de nouveaux quiz et exercices interactifs.
+- Proposer davantage de fonctionnalités pour faciliter l'apprentissage du darija.
 
 Bon apprentissage — **شوية بشوية، كتوصل** (petit à petit, on y arrive).
