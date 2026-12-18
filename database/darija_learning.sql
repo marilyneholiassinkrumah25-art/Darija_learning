@@ -5,12 +5,6 @@
 
 SET NAMES utf8mb4;
 
-CREATE DATABASE IF NOT EXISTS darija_learning_simple
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-
-USE darija_learning_simple;
-
 SET FOREIGN_KEY_CHECKS = 0;
 
 DROP TABLE IF EXISTS progress;
